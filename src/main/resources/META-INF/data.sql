@@ -1,0 +1,40 @@
+--
+-- INSERT INTO clients (id, name, surname) VALUES (1, 'Jan', 'Kowalski');
+-- INSERT INTO clients (id, name, surname) VALUES (2, 'Anna', 'Nowak');
+-- INSERT INTO clients (id, name, surname) VALUES (3, 'Piotr', 'Wiśniewski');
+-- INSERT INTO clients (id, name, surname) VALUES (4, 'Maria', 'Lewandowska');
+-- INSERT INTO clients (id, name, surname) VALUES (5, 'Tomasz', 'Zieliński');
+--
+-- INSERT INTO products (id, price, available, quantity, brand, version) VALUES (101, 499.99, true,5, 'Salomon', 0);
+-- INSERT INTO products (id, price, available, quantity, brand, version) VALUES (102, 350.00, true,1, 'Atomic', 0);
+-- INSERT INTO products (id, price, available, quantity, brand, version) VALUES (103, 199.99, true,3, 'Head', 0);
+-- INSERT INTO products (id, price, available, quantity, brand, version) VALUES (104, 899.50, false, 0,'Rossignol', 0);
+-- INSERT INTO products (id, price, available, quantity, brand, version) VALUES (105, 299.00, true, 1, 'Fischer', 0);
+--
+-- INSERT INTO skies (id, length) VALUES (101, 175.0);
+-- INSERT INTO skies (id, length) VALUES (102, 160.0);
+--
+-- INSERT INTO ski_helmets (id, weight) VALUES (103, 0.45);
+-- INSERT INTO ski_helmets (id, weight) VALUES (104, 0.55);
+--
+--
+-- INSERT INTO boots (id, size) VALUES (105, 42);
+--
+-- INSERT INTO orders (id, date, address, version, client_id)VALUES (201, '2025-01-10 12:00:00', 'Warszawa, ul. Słoneczna 5', 0, 1);
+-- INSERT INTO orders (id, date, address, version, client_id)VALUES (202, '2025-02-15 12:00:00', 'Kraków, ul. Górska 8', 0, 2);
+-- INSERT INTO orders (id, date, address, version, client_id)VALUES (203, '2025-03-20 12:00:00', 'Gdańsk, ul. Morska 10', 0, 3);
+-- INSERT INTO orders (id, date, address, version, client_id)VALUES (204, '2025-04-05 12:00:00', 'Poznań, ul. Zimowa 12', 0, 4);
+-- INSERT INTO orders (id, date, address, version, client_id)VALUES (205, '2025-05-11 12:00:00', 'Zakopane, ul. Tatrzańska 3', 0, 5);
+--
+-- INSERT INTO products_orders (product_id, order_id) VALUES (101, 201);
+-- INSERT INTO products_orders (product_id, order_id) VALUES (103, 201);
+--
+-- INSERT INTO products_orders (product_id, order_id)VALUES (102, 202);
+-- INSERT INTO products_orders (product_id, order_id)VALUES (105, 202);
+--
+-- INSERT INTO products_orders (product_id, order_id) VALUES (105, 203);
+--
+-- INSERT INTO products_orders (product_id, order_id) VALUES (103, 204);
+--
+-- INSERT INTO products_orders (product_id, order_id) VALUES (102, 205);
+-- INSERT INTO products_orders (product_id, order_id) VALUES (105, 205);
