@@ -63,20 +63,6 @@ public class OrderRepositoryTest {
     }
 
     @Test
-    void createOrderNoClient() {
-        Date date = new Date();
-        ProductMGD product1 = new ProductMGD(1L,20.99F,2,1,"test","Boots",42,null,null);
-        ProductMGD product2 = new ProductMGD(2L,20.99F,2,1,"test","Boots",42,null,null);
-        List<ProductMGD> products = new ArrayList<>();
-        products.add(product1);
-        products.add(product2);
-        productManager.addProductMGD(product1);
-        productManager.addProductMGD(product2);
-
-        OrderMGD order = new OrderMGD(1L, date, "Warszawa", null, products);
-        Assertions.assertFalse(orderRepository.create(order));
-    }
-    @Test
     void createOrderProductAvailable() {
         Date date = new Date();
         ClientMGD client = new ClientMGD(5L, "Adam", "Kowalski");

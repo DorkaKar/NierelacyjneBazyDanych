@@ -15,6 +15,7 @@ import org.example.zadanie1.validation.ClientValidation;
 import org.example.zadanie1.validation.OrderValidation;
 import org.example.zadanie1.validation.ProductValidation;
 
+
 public abstract class AbstractMongoRepository<T> implements IRepository<T> {
 
     private ConnectionString connectionString = new ConnectionString(
@@ -62,6 +63,7 @@ public abstract class AbstractMongoRepository<T> implements IRepository<T> {
         }
         return false;
     }
+
     public MongoDatabase getMongoDatabase() {
         return mongoDatabase;
     }

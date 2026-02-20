@@ -1,0 +1,4 @@
+<configuration>
+    <logger name="com.datastax" level="WARN" />
+    <logger name="io.netty" level="WARN" />
+</configuration>

@@ -1,6 +1,7 @@
 package org.example.zadanie1.managers;
 
 import org.example.zadanie1.data.Order;
+import org.example.zadanie1.kafka.Producer;
 import org.example.zadanie1.mapper.OrderMapper;
 import org.example.zadanie1.mongoDB.OrderMGD;
 import org.example.zadanie1.repository.OrderRepositoryDecorator;
@@ -10,19 +11,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrderManager implements AutoCloseable {
-//    private OrderMgdRepository orderRepository;
-//
-//    public OrderManager() {
-//        this.orderRepository = new OrderMgdRepository();
-//    }
-    private OrderRepositoryDecorator orderRepository;
 
-    public OrderManager() {
+    private OrderRepositoryDecorator orderRepository;
+    private  Producer orderProducer;
+
+    public OrderManager() throws InterruptedException {
         this.orderRepository = new OrderRepositoryDecorator();
+        this.orderProducer = new Producer();
     }
     public boolean addOrder(Order order) {
-        return orderRepository.create(OrderMapper.orderToMongo(order));
+          if (orderRepository.create(OrderMapper.orderToMongo(order))){
+              orderProducer.sentOrder(order);
+              return true;
+          }
+          return false;
     }
+
     public boolean updateOrder(Order order) {
         return orderRepository.update(OrderMapper.orderToMongo(order));
     }

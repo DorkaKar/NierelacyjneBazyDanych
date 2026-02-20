@@ -1,5 +1,18 @@
 package org.example.zadanie1.data;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.DEDUCTION,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Boots.class, name = "boots"),
+        @JsonSubTypes.Type(value = Ski.class, name = "ski"),
+        @JsonSubTypes.Type(value = SkiHelmet.class, name = "skiHelmet")
+})
 public abstract class Product {
     private long id;
     private float price;

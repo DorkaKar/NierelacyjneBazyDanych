@@ -11,13 +11,6 @@ public class Boots extends Product {
         super();
     }
 
-//    public Boots(){
-//
-//    }
-
-//    public Boots(long id, long quantity) {
-//
-//    }
 
     public int getSize() {
         return size;
